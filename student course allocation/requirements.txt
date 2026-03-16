@@ -1,0 +1,6 @@
+Flask>=2.0
+pytest>=7.0
+
+# Optional (if you later add SQLAlchemy persistence)
+# SQLAlchemy>=1.4
+# Flask-Migrate>=3.1

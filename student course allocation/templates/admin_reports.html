@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Reports</title>
+  </head>
+  <body>
+    <h1>Reports</h1>
+
+    <h2>Course Utilization</h2>
+    <ul>
+      {% for r in course_reports %}
+        <li>{{ r.course.id }} - {{ r.course.name }}: {{ r.enrolled }}/{{ r.capacity }} enrolled</li>
+      {% endfor %}
+    </ul>
+
+    <h2>Popularity</h2>
+    <ol>
+      {% for c, cnt in popularity %}
+        <li>{{ c.id }} - {{ c.name }} (selected {{ cnt }} times)</li>
+      {% endfor %}
+    </ol>
+
+    <p><a href="/">Back</a></p>
+  </body>
+</html>

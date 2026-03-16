@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Allocation Results</title>
+  </head>
+  <body>
+    <h1>Allocation Results</h1>
+    {% for course, students in assignments %}
+      <h2>{{ course.id }} - {{ course.name }}</h2>
+      <ul>
+        {% for s in students %}
+          <li>{{ s.id }} - {{ s.name }}</li>
+        {% endfor %}
+      </ul>
+    {% endfor %}
+
+    <h2>Unallocated Students</h2>
+    <ul>
+      {% for s in unallocated %}
+        <li>{{ s.id }} - {{ s.name }}</li>
+      {% endfor %}
+    </ul>
+
+    <p><a href="/">Back</a></p>
+  </body>
+</html>

@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Student Preferences</title>
+  </head>
+  <body>
+    <h1>Preferences for {{ student.name }}</h1>
+    <form method="post">
+      {% for i in range(1,6) %}
+        <label>Preference {{ i }}
+          <select name="pref{{ i }}">
+            <option value="">-- none --</option>
+            {% for c in courses %}
+              <option value="{{ c.id }}" {% if existing and existing.ranked_course_ids|length >= i and existing.ranked_course_ids[i-1] == c.id %}selected{% endif %}>{{ c.id }} - {{ c.name }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <br />
+      {% endfor %}
+      <button type="submit">Submit Preferences</button>
+    </form>
+    <p><a href="/">Back</a></p>
+  </body>
+</html>

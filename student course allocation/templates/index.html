@@ -1,0 +1,30 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Course Allocation</title>
+  </head>
+  <body>
+    <h1>Course Allocation Prototype</h1>
+    <h2>Courses</h2>
+    <ul>
+    {% for c in courses %}
+      <li>{{ c.id }} - {{ c.name }} ({{ c.capacity }} seats) - Dept: {{ c.department }} - Time: {{ c.timeslot }}</li>
+    {% endfor %}
+    </ul>
+
+    <h2>Students</h2>
+    <ul>
+    {% for s in students %}
+      <li><a href="/student/{{ s.id }}">{{ s.id }} - {{ s.name }}</a></li>
+    {% endfor %}
+    </ul>
+
+    <h2>Admin</h2>
+    <ul>
+      <li><a href="/admin/allocate">Run Allocation</a></li>
+      <li><a href="/admin/reports">Reports</a></li>
+    </ul>
+
+  </body>
+</html>

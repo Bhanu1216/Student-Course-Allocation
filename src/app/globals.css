@@ -1,0 +1,350 @@
+@import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Open+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  --primary: #0f172a; /* Deep Navy Dark */
+  --primary-hover: #1e293b;
+  --secondary: #1a73e8; /* Bright VIMS Blue */
+  --secondary-hover: #155db1;
+  
+  --background: #f4f7f6;
+  --surface: #ffffff;
+  --surface-hover: #f8fafc;
+  
+  --text-primary: #1e293b;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  
+  --border: #e2e8f0;
+  --border-focus: #94a3b8;
+  
+  --error: #dc2626;
+  --success: #059669;
+  
+  --radius: 8px;
+  --transition: all 0.2s ease-in-out;
+  
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+body {
+  font-family: 'Open Sans', sans-serif;
+  background-color: var(--background);
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: url('/stickers-bg.png');
+  background-repeat: repeat;
+  background-size: 400px;
+  background-position: center;
+  opacity: 0.12;
+  z-index: -1;
+  pointer-events: none;
+}
+
+h1, h2, h3, h4, h5, h6, .serif-heading {
+  font-family: 'Merriweather', serif;
+  color: var(--primary);
+}
+
+a {
+  text-decoration: none;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem;
+  width: 100%;
+}
+
+/* Header & Footer */
+.univ-header {
+  background-color: var(--primary);
+  color: white;
+  padding: 1rem 0;
+  border-bottom: 4px solid var(--secondary);
+  box-shadow: var(--shadow-md);
+}
+
+.univ-header a {
+  color: white;
+  text-decoration: none;
+}
+
+.univ-header .nav-links a {
+  font-weight: 500;
+  font-size: 0.95rem;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius);
+  transition: var(--transition);
+}
+
+.univ-header .nav-links a:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.univ-footer {
+  background-color: var(--primary);
+  color: rgba(255, 255, 255, 0.8);
+  text-align: center;
+  padding: 2rem;
+  margin-top: auto;
+  font-size: 0.875rem;
+}
+
+/* Core Components */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.card-header {
+  border-bottom: 2px solid var(--background);
+  padding-bottom: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.6rem 1.2rem;
+  font-weight: 600;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: var(--transition);
+  font-family: 'Open Sans', sans-serif;
+  font-size: 0.95rem;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: white;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--primary-hover);
+}
+
+.btn-secondary {
+  background: var(--secondary);
+  color: white;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--secondary-hover);
+}
+
+.btn-student {
+  background: var(--secondary); /* Blue */
+  color: white;
+}
+
+.btn-student:hover:not(:disabled) {
+  background: #000000; /* Black */
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+.btn-outline:hover:not(:disabled) {
+  background: var(--primary);
+  color: white;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.title {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.subtitle {
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  line-height: 1.6;
+  margin-bottom: 2rem;
+}
+
+/* Layout helpers */
+.flex { display: flex; }
+.flex-col { display: flex; flex-direction: column; }
+.justify-between { justify-content: space-between; }
+.items-center { align-items: center; }
+.gap-2 { gap: 0.5rem; }
+.gap-4 { gap: 1rem; }
+.gap-6 { gap: 1.5rem; }
+.gap-8 { gap: 2rem; }
+
+/* Form Elements */
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+}
+
+select, input {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  padding: 0.6rem 0.8rem;
+  border-radius: var(--radius);
+  font-family: 'Open Sans', sans-serif;
+  font-size: 1rem;
+  outline: none;
+  transition: var(--transition);
+  width: 100%;
+}
+
+select:focus, input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(0, 51, 102, 0.1);
+}
+
+.badge {
+  padding: 0.25rem 0.6rem;
+  border-radius: 4px; /* More formal square-ish badge */
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.badge-success { background: #d1fae5; color: #065f46; border: 1px solid #10b981; }
+.badge-warning { background: #fef3c7; color: #92400e; border: 1px solid #fbbf24; }
+.badge-danger { background: #fee2e2; color: #991b1b; border: 1px solid #ef4444; }
+.badge-primary { background: #e0e7ff; color: #3730a3; border: 1px solid #4f46e5; }
+
+/* Custom Table */
+.univ-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+
+.univ-table th, .univ-table td {
+  padding: 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.univ-table th {
+  background-color: var(--surface-hover);
+  font-weight: 600;
+  color: var(--primary);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.univ-table tr:hover td {
+  background-color: var(--background);
+}
+
+/* Marquee Animation */
+.marquee-container {
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--secondary);
+  color: white;
+  padding: 0.9rem 0;
+  font-weight: bold;
+  font-size: 0.95rem;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  position: relative;
+}
+
+.marquee-content {
+  display: inline-block;
+  padding-left: 100%;
+  animation: marquee 20s linear infinite;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translate(0, 0);
+  }
+  100% {
+    transform: translate(-100%, 0);
+  }
+}
+
+/* PDF Print Styles for Admin Roster */
+@media print {
+  body::before {
+    display: none !important;
+  }
+  .univ-header, .univ-footer, .marquee-container, button, .print-hide {
+    display: none !important;
+  }
+  body, main {
+    background: white !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .container {
+    padding: 0;
+    max-width: 100%;
+  }
+  .card {
+    border: none !important;
+    box-shadow: none !important;
+  }
+  /* Hide the Live Feed in print */
+  .card:nth-of-type(1),
+  .card:nth-of-type(2) {
+     display: none !important; 
+  }
+  /* Show only the official roster card which is the last one */
+  .card:last-of-type {
+     display: block !important;
+  }
+  .univ-table {
+    page-break-inside: auto;
+  }
+  .univ-table tr {
+    page-break-inside: avoid;
+    page-break-after: auto;
+  }
+  @page {
+    margin: 1cm;
+    size: auto;
+  }
+}
